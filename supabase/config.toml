@@ -1,0 +1,70 @@
+project_id = "fawz"
+
+# User access tokens may use Supabase's ES256 signing keys. These functions
+# validate the bearer token and role inside their handlers so the Edge gateway
+# does not reject valid ES256 sessions before application authorization runs.
+[functions.admin-create-user]
+verify_jwt = false
+
+[functions.admin-generate-activation-link]
+verify_jwt = false
+
+[functions.admin-generate-otp]
+verify_jwt = false
+
+[functions.admin-set-temp-password]
+verify_jwt = false
+
+# Supabase Auth calls this endpoint as a signed webhook. The function verifies
+# that signature and timestamp before parsing the request body.
+[functions.auth-email-hook]
+verify_jwt = false
+
+# The handler validates the user's bearer token with Auth, then performs the
+# password update and cycle-bound database finalization.
+[functions.complete-password-change]
+verify_jwt = false
+
+# The VAPID public key contains no secret and is needed before a browser has a
+# session. Opaque sb_publishable keys are authenticated by the apikey header.
+# Resend signs delivery events with Svix; the function verifies the signature itself.
+[functions.handle-email-events]
+verify_jwt = false
+
+[functions.get-vapid-public-key]
+verify_jwt = false
+
+[functions.invite-guest]
+verify_jwt = false
+
+[functions.issue-qr-token]
+verify_jwt = false
+
+[functions.match-check-in]
+verify_jwt = false
+
+[functions.request-password-reset]
+verify_jwt = false
+
+# Public entrypoint; it validates roster eligibility and rate limits internally.
+[functions.request-signup]
+verify_jwt = false
+
+[functions.save-push-subscription]
+verify_jwt = false
+
+[functions.schedule-reminders]
+verify_jwt = true
+
+[functions.send-push-notification]
+verify_jwt = false
+
+# Public entrypoint; the one-time code is reserved and consumed atomically.
+[functions.verify-login-otp]
+verify_jwt = false
+
+[functions.preview-transactional-email]
+verify_jwt = false
+
+[functions.send-tournament-announcements]
+verify_jwt = true

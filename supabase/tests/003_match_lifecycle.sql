@@ -1,0 +1,12 @@
+begin;
+select plan(8);
+select has_function('public','admin_update_match_logistics',array['uuid','bigint','timestamp with time zone','text','text','numeric','numeric','text'],'logistics command exists');
+select has_function('public','admin_batch_update_match_logistics',array['uuid','jsonb'],'batch logistics command exists');
+select has_function('public','admin_transition_match',array['uuid','bigint','text','text','integer','text'],'lifecycle command exists');
+select has_function('public','admin_create_match',array['uuid','bigint','uuid','text','integer','integer','uuid','uuid'],'manual match command exists');
+select has_function('public','admin_delete_unplayed_match',array['uuid','bigint'],'safe delete command exists');
+select ok(not has_function_privilege('anon','public.admin_transition_match(uuid,bigint,text,text,integer,text)','execute'),'anon cannot transition matches');
+select ok(has_function_privilege('authenticated','public.admin_transition_match(uuid,bigint,text,text,integer,text)','execute'),'authenticated role can reach guarded command');
+select is((select count(*)::integer from public.tournament_matches where status not in ('draft','scheduled','live','completed','postponed','cancelled')),0,'all lifecycle states are canonical');
+select * from finish();
+rollback;

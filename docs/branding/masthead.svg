@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 228" width="1280" height="228" role="img" aria-label="Fawz · Tournaments and live scores">
+  <title>Fawz · Tournaments and live scores</title>
+  <defs><clipPath id="frame"><rect width="1280" height="228" rx="22"/></clipPath></defs>
+  <g clip-path="url(#frame)">
+<rect width="1280" height="228" fill="#102820"/>
+    <path fill="#183d2f" d="M730 0h550v228H616z"/>
+    <g transform="translate(820 -74) rotate(10 185 189)" fill="none" stroke="#649e79" stroke-width="2.8">
+      <rect width="428" height="388"/><path d="M215 0v388M428 82H327v218h101M0 82h101v218H0"/>
+      <circle cx="215" cy="192" r="57"/><circle cx="215" cy="192" r="4" fill="#c9f84c"/>
+      <path d="M0 146h35v94H0M428 146h-35v94h35"/>
+    </g>
+    <path d="M647 228 761 0h43L690 228z" fill="#c9f84c"/><path d="M715 228 829 0h13L728 228z" fill="#8fbe3c"/>
+    <path d="M1170 228 1280 8v220" fill="#c9f84c"/>
+    <g transform="translate(37 58) scale(2.08)"><rect x="0" y="0" width="64" height="64" rx="11" fill="#102820"/><g transform="translate(4 6) scale(1.07)"><polygon points="6,42 20,6 30,6 16,42" fill="#c9f84c"/><polygon points="22,42 36,6 46,6 32,42" fill="#a7da48"/></g></g>
+    <g font-family="Arial, Helvetica, sans-serif" font-weight="900">
+      <text x="174" y="149" font-style="italic" letter-spacing="-6" fill="#f7fff3" font-size="142">FAWZ</text>
+      <text x="187" y="190" fill="#c9f84c" letter-spacing="6" font-size="20">MATCHDAY DESK</text>
+    </g>
+  </g>
+</svg>

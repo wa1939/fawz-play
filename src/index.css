@@ -1,0 +1,178 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+  Fawz design tokens — flat print scoreboard on an ice canvas.
+  Ink for type, court for selected states, pine for the one primary action.
+  scripts/check-css-contrast.mjs enforces AA (>= 4.5:1) on the semantic pairs.
+*/
+@layer base {
+  :root {
+    --radius: 0.375rem;
+
+    /* Desk palette — flat print scoreboard. Ink, court, pine; ice canvas; hairline rules. */
+    --ink: 160 43% 11%;
+    --court: 76 93% 64%;
+    --pine: 162 48% 20%;
+    --paper: 0 0% 100%;
+    --ice: 90 20% 96%;
+    --line: 110 10% 85%;
+
+    --background: 90 20% 96%;
+    --foreground: 160 43% 11%;
+    --card: 0 0% 100%;
+    --card-foreground: 160 43% 11%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 160 43% 11%;
+    --primary: 162 48% 20%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 160 20% 92%;
+    --secondary-foreground: 160 43% 11%;
+    --muted: 90 16% 93%;
+    --muted-foreground: 155 9% 36%;
+    --accent: 76 93% 64%;
+    --accent-foreground: 160 43% 11%;
+    --destructive: 4 72% 40%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 110 10% 85%;
+    --input: 110 10% 80%;
+    --ring: 162 48% 20%;
+
+    --status-live: 4 72% 40%;
+    --status-live-fg: 0 0% 100%;
+    --status-scheduled: 200 60% 36%;
+    --status-final: 155 9% 45%;
+    --sport-football: 145 55% 40%;
+    --sport-padel: 195 85% 45%;
+    --sport-volleyball: 30 90% 55%;
+    --sport-tennis: 65 70% 45%;
+    --sport-bowling: 278 47% 47%;
+    --sport-cricket: 15 76% 53%;
+    --sport-table-tennis: 175 70% 40%;
+    --sport-esports-fifa: 250 75% 60%;
+
+    --shadow-card: 0 1px 0 0 hsl(160 43% 11% / 0.08);
+    --shadow-elevated: 0 10px 28px -18px hsl(160 43% 11% / 0.35);
+
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 160 43% 11%;
+    --sidebar-primary: 162 48% 20%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 76 93% 64%;
+    --sidebar-accent-foreground: 160 43% 11%;
+    --sidebar-border: 110 10% 85%;
+    --sidebar-ring: 162 48% 20%;
+  }
+
+  .dark {
+    --background: 160 43% 9%;
+    --foreground: 90 20% 96%;
+    --card: 160 40% 13%;
+    --card-foreground: 90 20% 96%;
+    --popover: 160 40% 13%;
+    --popover-foreground: 90 20% 96%;
+    --primary: 76 93% 64%;
+    --primary-foreground: 160 43% 11%;
+    --secondary: 160 20% 20%;
+    --secondary-foreground: 90 20% 96%;
+    --muted: 160 15% 18%;
+    --muted-foreground: 150 10% 70%;
+    --accent: 76 93% 64%;
+    --accent-foreground: 160 43% 11%;
+    --destructive: 4 72% 58%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 160 12% 26%;
+    --input: 160 12% 26%;
+    --ring: 76 93% 64%;
+  }
+}
+
+@layer base {
+  * { @apply border-border; }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  [dir="rtl"] body, [dir="rtl"] {
+    font-family: 'Segoe UI', Tahoma, 'Noto Sans Arabic', 'IBM Plex Sans Arabic', system-ui, sans-serif;
+  }
+  h1, h2, h3, h4 { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; letter-spacing: -0.01em; }
+}
+
+@layer utilities {
+  /* Court-line motif: hairline markings, drawn with rules rather than colour blends. */
+  .desk-lines {
+    background-image:
+      repeating-linear-gradient(90deg, hsl(var(--line)) 0 1px, transparent 1px 72px),
+      repeating-linear-gradient(0deg, hsl(var(--line)) 0 1px, transparent 1px 72px);
+    background-size: 72px 72px;
+  }
+  .shadow-card { box-shadow: var(--shadow-card); }
+  .shadow-elevated { box-shadow: var(--shadow-elevated); }
+  .tabular { font-variant-numeric: tabular-nums lining-nums; }
+
+}
+@keyframes live-pulse {
+  0% { box-shadow: 0 0 0 0 hsl(var(--status-live) / 0.6); }
+  70% { box-shadow: 0 0 0 10px hsl(var(--status-live) / 0); }
+  100% { box-shadow: 0 0 0 0 hsl(var(--status-live) / 0); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+.animate-float { animation: float 4s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  .animate-float, .live-dot { animation: none !important; }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: hsl(var(--muted)); border-radius: 100px; }
+
+/* Safe area for PWA */
+.safe-bottom { padding-bottom: max(env(safe-area-inset-bottom, 0px), 16px); }
+.safe-top { padding-top: max(env(safe-area-inset-top, 0px), 12px); }
+
+/* Desk bar: fixed across the top on desktop (BottomNav mounts last in each page, so sticky cannot hold).
+   h-14 is border-box, so the bar's full height is 3.5rem including its safe-area padding. */
+:root { --fawz-nav-h: 3.5rem; }
+@media (min-width: 768px) {
+  html:has([data-fawz-nav]) { scroll-padding-top: var(--fawz-nav-h); }
+  body:has([data-fawz-nav]) #root { padding-top: var(--fawz-nav-h); }
+  body:has([data-fawz-nav]) #root > .min-h-screen { min-height: calc(100vh - var(--fawz-nav-h)); }
+  body:has([data-fawz-nav]) .sticky.top-0:not([data-fawz-nav]) { top: var(--fawz-nav-h); }
+}
+
+/* Force Western digits */
+html, body, * {
+  font-variant-numeric: lining-nums tabular-nums;
+  font-feature-settings: "lnum";
+}
+
+/* Hide horizontal scrollbars on rails */
+.rail-scroll::-webkit-scrollbar { display: none; }
+.rail-scroll { scrollbar-width: none; }
+
+/* Prevent iOS Safari from auto-zooming when focusing form fields.
+   Any input smaller than 16px triggers zoom; enforce 16px on coarse-pointer devices. */
+@media (pointer: coarse) {
+  input, select, textarea {
+    font-size: max(16px, 1rem);
+  }
+}
+
+/* Snappier touch: disable the 300ms tap delay and the gray highlight box */
+html { touch-action: manipulation; }
+button, a, [role="button"] { -webkit-tap-highlight-color: transparent; }
+
+/* Fixed BottomNav clearance helper */
+.pb-bottomnav { padding-bottom: calc(72px + env(safe-area-inset-bottom, 0px)); }

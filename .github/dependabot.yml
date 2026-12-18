@@ -1,0 +1,16 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    groups:
+      radix:
+        patterns: ["@radix-ui/*"]
+      testing:
+        patterns: ["@playwright/*", "@testing-library/*", "vitest", "jsdom"]
+    ignore:
+      # Pinned on purpose: the Supabase CLI version the pgTAP workflow expects.
+      - dependency-name: supabase
+      - dependency-name: react-router-dom

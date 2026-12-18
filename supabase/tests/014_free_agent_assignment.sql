@@ -1,0 +1,10 @@
+begin;
+select plan(6);
+select has_function('public','admin_assign_free_agents',array['uuid','bigint','text'],'free-agent assignment exists');
+select has_function('public','get_free_agent_marketplace',array['uuid'],'market projection exists');
+select ok(not has_function_privilege('anon','public.get_free_agent_marketplace(uuid)','execute'),'anon cannot browse the market');
+select is((select count(*)::integer from public.tournament_participants where is_free_agent and team_id is not null),0,'assigned players are not marked free');
+select is((select count(*)::integer from public.tournament_participants where team_id is null and not is_free_agent),0,'unassigned team-mode rows do not exist');
+select is((select count(*)::integer from public.tournament_participants p join public.tournament_teams t on t.id=p.team_id where p.tournament_id<>t.tournament_id),0,'assignment cannot cross tournaments');
+select * from finish();
+rollback;

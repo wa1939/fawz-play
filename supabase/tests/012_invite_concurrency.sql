@@ -1,0 +1,12 @@
+begin;
+select plan(8);
+select has_function('public','send_team_invite',array['uuid','bigint','uuid','text','text','text'],'invite send command exists');
+select has_function('public','accept_team_invite',array['uuid'],'invite acceptance exists');
+select has_function('public','decline_team_invite',array['uuid','text'],'invite decline exists');
+select has_function('public','cancel_team_invite',array['uuid'],'invite cancellation exists');
+select ok(not has_table_privilege('authenticated','public.team_invites','insert'),'invites cannot bypass commands');
+select is((select count(*)::integer from public.team_invites i join public.tournament_teams t on t.id=i.team_id where i.tournament_id<>t.tournament_id),0,'invite ownership is valid');
+select is((select count(*)::integer from (select team_id,player_id from public.team_invites where status='pending' group by team_id,player_id having count(*)>1) q),0,'pending team/player invites are unique');
+select is((select count(*)::integer from public.team_invites where requested_role not in ('starter','substitute','coach','manager')),0,'requested roles are canonical');
+select * from finish();
+rollback;

@@ -1,0 +1,12 @@
+begin;
+select plan(8);
+select has_function('public','create_team',array['uuid','jsonb'],'team creation exists');
+select has_function('public','update_team_presentation',array['uuid','bigint','text','text','text'],'narrow team presentation command exists');
+select has_function('public','captain_update_team_member',array['uuid','uuid','bigint','text','text'],'member editor exists');
+select has_function('public','captain_remove_team_member',array['uuid','uuid','bigint'],'member removal exists');
+select has_function('public','admin_lock_rosters',array['uuid','bigint','boolean'],'roster lock exists');
+select ok(not has_table_privilege('authenticated','public.tournament_teams','update'),'teams cannot bypass commands');
+select is((select count(*)::integer from public.tournament_participants where team_role is not null and team_role not in ('starter','substitute','coach','manager')),0,'roster roles are canonical');
+select is((select count(*)::integer from (select tournament_id,captain_user_id from public.tournament_teams where entry_kind='individual' group by tournament_id,captain_user_id having count(*)>1) q),0,'individual entries are unique');
+select * from finish();
+rollback;

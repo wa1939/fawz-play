@@ -1,0 +1,2 @@
+-- Source hygiene: sample Table Tennis and FIFA tournaments are not seeded on
+-- replay. Administrators create real tournaments through the canonical flow.

@@ -1,0 +1,11 @@
+begin;
+select plan(7);
+select has_function('public','admin_submit_match_result',array['uuid','bigint','jsonb'],'result submission exists');
+select has_function('public','admin_correct_match_result',array['uuid','bigint','jsonb','text'],'result correction exists');
+select has_function('public','admin_rollback_match_result',array['uuid','bigint','text'],'result rollback exists');
+select is((select count(*)::integer from public.tournament_matches where status='completed' and result_payload is null),0,'completed results are backfilled');
+select is((select count(*)::integer from public.tournament_matches where status<>'completed' and result_payload is not null),0,'noncompleted matches have no terminal result');
+select is((select count(*)::integer from public.match_result_history h join public.tournament_matches m on m.id=h.match_id where h.tournament_id<>m.tournament_id),0,'history ownership is valid');
+select ok(not has_function_privilege('anon','public.admin_submit_match_result(uuid,bigint,jsonb)','execute'),'anon cannot submit results');
+select * from finish();
+rollback;

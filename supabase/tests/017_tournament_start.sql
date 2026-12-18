@@ -1,0 +1,11 @@
+begin;
+select plan(7);
+select has_function('public','get_tournament_readiness',array['uuid'],'readiness projection exists');
+select has_function('public','get_admin_tournament_workspace',array['uuid'],'admin workspace projection exists');
+select has_function('public','admin_start_tournament',array['uuid','bigint'],'guarded start exists');
+select ok(not has_function_privilege('anon','public.admin_start_tournament(uuid,bigint)','execute'),'anon cannot start a tournament');
+select ok(not has_function_privilege('anon','public.get_tournament_readiness(uuid)','execute'),'anon cannot inspect admin readiness');
+select ok(has_function_privilege('authenticated','public.admin_start_tournament(uuid,bigint)','execute'),'authenticated role can reach the guarded start command');
+select is((select count(*)::integer from public.tournaments where status in ('in_progress','completed') and version<1),0,'started tournaments retain a valid optimistic version');
+select * from finish();
+rollback;

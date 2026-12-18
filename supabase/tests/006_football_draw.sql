@@ -1,0 +1,11 @@
+begin;
+select plan(7);
+select has_function('public','admin_preview_fixtures',array['uuid','text','text','uuid','jsonb'],'fixture preview exists');
+select has_function('public','admin_publish_fixture_draw',array['uuid','bigint'],'fixture publication exists');
+select has_function('public','admin_reset_unstarted_fixtures',array['uuid','bigint','text','text'],'safe fixture reset exists');
+select has_function('public','admin_set_team_pots',array['uuid','bigint','jsonb'],'team pot assignment exists');
+select ok(not has_function_privilege('anon','public.admin_preview_fixtures(uuid,text,text,uuid,jsonb)','execute'),'anon cannot preview fixtures');
+select ok(has_function_privilege('authenticated','public.admin_preview_fixtures(uuid,text,text,uuid,jsonb)','execute'),'authenticated role can reach guarded preview');
+select is((select count(*)::integer from public.fixture_draws d where d.status='published' and d.published_at is null),0,'published draws have a publication timestamp');
+select * from finish();
+rollback;

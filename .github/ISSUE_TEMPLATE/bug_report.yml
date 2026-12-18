@@ -1,0 +1,64 @@
+name: Bug report
+description: Something does not work as documented
+title: "[Bug] "
+labels: ["bug", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks for taking the time. Please fill in every section so we can reproduce.
+  - type: input
+    id: version
+    attributes:
+      label: Fawz version / commit
+      placeholder: "1.0.0 or commit sha"
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Attendee app (registration, teams, fixtures)
+        - Live match & scoring
+        - QR check-in
+        - Notifications (push / email)
+        - Authentication / SSO
+        - Admin console
+        - PWA / offline / install
+        - Database / migrations
+        - Documentation
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: Include the error code (FAWZ_…) if the UI showed one.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Go to …
+        2. Click …
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behaviour
+    validations:
+      required: true
+  - type: textarea
+    id: env
+    attributes:
+      label: Environment
+      placeholder: "Browser / OS / mobile, language (ar/en), self-hosted or Supabase cloud, SSO provider if relevant"
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant logs
+      description: Edge Function output, browser console. Never paste secrets.

@@ -1,0 +1,11 @@
+begin;
+select plan(7);
+select has_function('public','admin_finalize_tournament',array['uuid','bigint','text'],'explicit finalization exists');
+select has_function('public','admin_upsert_match_event',array['uuid','bigint','uuid','jsonb'],'event upsert exists');
+select has_function('public','admin_delete_match_event',array['uuid','bigint','uuid'],'event delete exists');
+select has_function('public','admin_publish_match_lineup',array['uuid','uuid','bigint','jsonb'],'lineup publication exists');
+select is((select count(*)::integer from pg_trigger where not tgisinternal and tgname in ('trg_advance_match_winner','on_match_winner_change','trg_advance_football_play_in','trg_finalize_tournament')),0,'implicit advancement remains disabled');
+select is((select count(*)::integer from public.tournament_matches where source_a_match_id=id or source_b_match_id=id),0,'no direct dependency self-cycle exists');
+select ok(not has_function_privilege('anon','public.admin_finalize_tournament(uuid,bigint,text)','execute'),'anon cannot finalize tournaments');
+select * from finish();
+rollback;

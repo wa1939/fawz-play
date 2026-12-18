@@ -1,0 +1,15 @@
+[
+  {
+    "email": "synthetic-one@example.test",
+    "full_name_en": "Synthetic One",
+    "full_name_ar": "اختبار واحد",
+    "gender": "male",
+    "athlete_number": "SYN-001"
+  },
+  {
+    "email": "synthetic-two@example.test",
+    "full_name_en": "Synthetic Two",
+    "full_name_ar": "اختبار اثنان",
+    "gender": "female"
+  }
+]

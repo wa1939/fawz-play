@@ -1,0 +1,8 @@
+let currentWaiting: ServiceWorkerRegistration | null = null;
+const listeners = new Set<(registration: ServiceWorkerRegistration | null) => void>();
+let shouldReloadOnControllerChange = false;
+export function isServiceWorkerEnabled(location = window.location) { const inIframe = (() => { try { return window.self !== window.top; } catch { return true; } })(); return "serviceWorker" in navigator && !inIframe; }
+function publish(registration: ServiceWorkerRegistration | null) { currentWaiting = registration; listeners.forEach((listener) => listener(registration)); }
+export function subscribeToServiceWorkerUpdates(listener: (registration: ServiceWorkerRegistration | null) => void) { listeners.add(listener); listener(currentWaiting); return () => { listeners.delete(listener); }; }
+export async function registerServiceWorker() { if (!isServiceWorkerEnabled()) return null; navigator.serviceWorker.addEventListener("controllerchange", () => { if (!shouldReloadOnControllerChange) return; shouldReloadOnControllerChange = false; window.location.reload(); }); const registration = await navigator.serviceWorker.register("/sw.js"); if (registration.waiting) publish(registration); registration.addEventListener("updatefound", () => { const worker = registration.installing; worker?.addEventListener("statechange", () => { if (worker.state === "installed" && navigator.serviceWorker.controller) publish(registration); }); }); return registration; }
+export function activateServiceWorkerUpdate(registration: ServiceWorkerRegistration) { shouldReloadOnControllerChange = true; registration.waiting?.postMessage({ type: "SKIP_WAITING" }); publish(null); }

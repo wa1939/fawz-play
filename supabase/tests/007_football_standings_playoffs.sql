@@ -1,0 +1,10 @@
+begin;
+select plan(6);
+select has_function('public','get_tournament_standings',array['uuid','uuid'],'standings query exists');
+select has_function('public','admin_resolve_tiebreak',array['uuid','bigint','uuid','text','text','uuid[]','text'],'explicit tiebreak command exists');
+select ok(not has_function_privilege('anon','public.admin_resolve_tiebreak(uuid,bigint,uuid,text,text,uuid[],text)','execute'),'anon cannot resolve ties');
+select ok(has_function_privilege('authenticated','public.get_tournament_standings(uuid,uuid)','execute'),'authenticated users can read standings');
+select is((select count(*)::integer from public.tournament_tiebreak_resolutions where cardinality(ordered_team_ids)<>cardinality(array(select distinct unnest(ordered_team_ids)))),0,'tiebreak orders contain no duplicates');
+select is((select count(*)::integer from public.tournament_matches where source_a_match_id=id or source_b_match_id=id),0,'rank-derived fixtures cannot self-reference');
+select * from finish();
+rollback;

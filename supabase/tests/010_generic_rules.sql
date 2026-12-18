@@ -1,0 +1,13 @@
+begin;
+select plan(9);
+select has_function('public','admin_create_tournament',array['jsonb','text','jsonb'],'strict tournament creation exists');
+select has_function('public','admin_update_tournament_settings',array['uuid','bigint','jsonb'],'strict tournament update exists');
+select has_function('public','admin_set_groups',array['uuid','bigint','jsonb'],'group assignment exists');
+select has_function('public','admin_set_rankings',array['uuid','bigint','jsonb','text'],'manual ranking exists');
+select ok(not has_function_privilege('anon','public.admin_create_tournament(jsonb,text,jsonb)','execute'),'anon cannot create tournaments');
+select ok(not has_function_privilege('anon','public.admin_set_groups(uuid,bigint,jsonb)','execute'),'anon cannot assign groups');
+select is((select count(*)::integer from public.tournaments where ends_on is not null and starts_on is not null and ends_on<starts_on),0,'tournament date ranges are valid');
+select is((select count(*)::integer from public.tournament_matches m join public.fixture_draws fd on fd.id=m.fixture_draw_id where m.tournament_id<>fd.tournament_id),0,'draw match ownership is valid');
+select is((select count(*)::integer from public.tournament_matches where status not in ('draft','scheduled','live','completed','postponed','cancelled')),0,'fixture lifecycle states are canonical');
+select * from finish();
+rollback;
